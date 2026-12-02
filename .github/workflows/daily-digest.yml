@@ -2,8 +2,13 @@ name: Daily AI Digest
 
 on:
   schedule:
-    # Run daily at 00:00 UTC (= 08:00 Beijing time)
-    - cron: '0 0 * * *'
+    # 01:17 UTC = 09:17 Beijing. Do NOT go back to the top of the hour
+    # (e.g. '0 0 * * *'): that is GitHub's most congested slot and the
+    # trigger ends up being delayed by 5-14 hours, sometimes dropped.
+    - cron: '17 1 * * *'
+    # Safety net: if the first trigger is delayed or dropped, try again later.
+    # The "already generated today?" guard below makes a retry a no-op.
+    - cron: '17 6 * * *'
   workflow_dispatch:  # Allow manual trigger from Actions tab
 
 permissions:
@@ -25,16 +30,31 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check whether today's digest already exists
+        id: guard
+        run: |
+          TARGET="docs/archive/$(date -u +%Y-%m-%d).html"
+          if [ -f "$TARGET" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$TARGET already exists - skipping generation."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::$TARGET not found - generating."
+          fi
+
       - name: Setup Python
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
 
       - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Generate digest
+        if: steps.guard.outputs.skip != 'true'
         run: python src/main.py
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -44,6 +64,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit and push
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "Daily Digest Bot"
           git config user.email "bot@daily-ai-digest.dev"
