@@ -2,13 +2,14 @@ name: Daily AI Digest
 
 on:
   schedule:
-    # 01:17 UTC = 09:17 Beijing. Do NOT go back to the top of the hour
-    # (e.g. '0 0 * * *'): that is GitHub's most congested slot and the
-    # trigger ends up being delayed by 5-14 hours, sometimes dropped.
-    - cron: '17 1 * * *'
-    # Safety net: if the first trigger is delayed or dropped, try again later.
-    # The "already generated today?" guard below makes a retry a no-op.
-    - cron: '17 6 * * *'
+    # Hourly at :17. GitHub's cron delivery for this repo is unreliable: runs
+    # have landed 5-14h late, and on 2026-12-02/03 three consecutive slots
+    # were lost entirely (Actions incident of 2026-12-02 16:26Z).
+    # So take a shot every hour and let the "already generated today?" guard
+    # below decide which one actually does the work; the rest are no-ops.
+    # Because runs land hours late, a slot firing in the UTC evening usually
+    # crosses 00:00 UTC and produces that day's digest in the Beijing morning.
+    - cron: '17 * * * *'
   workflow_dispatch:  # Allow manual trigger from Actions tab
 
 permissions:
