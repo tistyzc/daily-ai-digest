@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily AI Digest — 2026-12-21</title>
+    <meta name="description" content="Daily AI/IT industry news digest — auto-generated bilingual summary of what matters today.">
+    <style>
+        :root {
+            --bg: #ffffff; --bg-secondary: #f8f9fa; --bg-card: #ffffff;
+            --text: #1a1a2e; --text-secondary: #6b7280; --border: #e5e7eb;
+            --accent: #2563eb; --accent-hover: #1d4ed8;
+            --tag-bg: #eff6ff; --tag-text: #2563eb;
+            --factual: #dc2626; --bias: #d97706; --safety: #7c3aed; --privacy: #059669;
+            --factual-bg: #fef2f2; --bias-bg: #fffbeb; --safety-bg: #f5f3ff; --privacy-bg: #ecfdf5;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08); --radius: 8px;
+            --toc-width: 220px;
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a; --bg-secondary: #1e293b; --bg-card: #1e293b;
+            --text: #e2e8f0; --text-secondary: #94a3b8; --border: #334155;
+            --accent: #60a5fa; --accent-hover: #93bbfd;
+            --tag-bg: #1e3a5f; --tag-text: #60a5fa;
+            --factual: #f87171; --bias: #fbbf24; --safety: #c084fc; --privacy: #34d399;
+            --factual-bg: #3b1414; --bias-bg: #3b2e0a; --safety-bg: #2e1a4f; --privacy-bg: #0a3b2e;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ── Layout ── */
+        .page-wrapper { display: flex; min-height: 100vh; }
+        .content-area { flex: 1; min-width: 0; }
+
+        /* ── TOC Sidebar ── */
+        .toc-sidebar {
+            width: var(--toc-width); position: sticky; top: 0; height: 100vh;
+            overflow-y: auto; padding: 24px 16px; background: var(--bg-secondary);
+            border-right: 1px solid var(--border); font-size: 0.85rem;
+            flex-shrink: 0; z-index: 10; scrollbar-width: thin;
+        }
+        .toc-sidebar h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 12px; }
+        .toc-sidebar a {
+            display: block; padding: 5px 10px; border-radius: 4px; color: var(--text-secondary);
+            text-decoration: none; transition: all 0.15s; margin-bottom: 2px;
+            border-left: 2px solid transparent;
+        }
+        .toc-sidebar a:hover { color: var(--text); background: var(--bg); }
+        .toc-sidebar a.active { color: var(--accent); font-weight: 600; border-left-color: var(--accent); background: var(--bg); }
+        .toc-toggle { display: none; position: fixed; bottom: 20px; left: 20px; z-index: 100;
+            width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
+            background: var(--bg); font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow);
+        }
+
+        /* ── Container ── */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+        /* ── Header ── */
+        header {
+            background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+            padding: 32px 0 24px; margin-bottom: 32px;
+        }
+        header h1 { font-size: 2rem; font-weight: 800; color: var(--text); }
+        header .subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px; }
+        .header-actions { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+        .header-actions a, .header-actions button {
+            text-decoration: none; font-size: 0.875rem; padding: 6px 14px;
+            border-radius: var(--radius); border: 1px solid var(--border);
+            background: var(--bg); color: var(--text); cursor: pointer; transition: all 0.2s;
+        }
+        .header-actions a:hover, .header-actions button:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ── Stats ── */
+        .stats-bar {
+            display: flex; gap: 24px; flex-wrap: wrap; padding: 16px 20px;
+            background: var(--bg-secondary); border-radius: var(--radius);
+            margin-bottom: 24px; font-size: 0.9rem; color: var(--text-secondary);
+        }
+        .stats-bar strong { color: var(--text); }
+
+        /* ── Search & Filter ── */
+        .search-box { width: 100%; max-width: 400px; padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); font-size: 0.9rem; }
+        .search-box:focus { outline: none; border-color: var(--accent); }
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .filter-chip { font-size: 0.82rem; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+        .filter-chip.active, .filter-chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        /* ── Critic Flags Summary Box ── */
+        .flags-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: var(--radius); padding: 14px 20px; margin-bottom: 24px; font-size: 0.85rem; }
+        [data-theme="dark"] .flags-box { background: #3b2e0a; border-color: #92400e; }
+        .flags-box summary { cursor: pointer; font-weight: 600; color: var(--bias); }
+        .flags-box ul { list-style: none; padding: 0; margin-top: 8px; }
+        .flags-box li { padding: 3px 0; border-bottom: 1px solid var(--border); }
+        .flags-box li:last-child { border-bottom: none; }
+        .flags-box .flag-article { font-weight: 600; font-size: 0.82rem; color: var(--text); }
+
+        /* ── Critic Icons ── */
+        .critic-badges { display: inline-flex; gap: 4px; align-items: center; vertical-align: middle; }
+        .critic-badge {
+            display: inline-flex; align-items: center; gap: 3px; font-size: 0.72rem;
+            padding: 2px 7px; border-radius: 12px; font-weight: 600; cursor: help;
+            white-space: nowrap; transition: opacity 0.15s;
+        }
+        .critic-badge:hover { opacity: 0.8; }
+        .critic-badge.factual { background: var(--factual-bg); color: var(--factual); }
+        .critic-badge.bias { background: var(--bias-bg); color: var(--bias); }
+        .critic-badge.safety { background: var(--safety-bg); color: var(--safety); }
+        .critic-badge.privacy { background: var(--privacy-bg); color: var(--privacy); }
+
+        /* ── Topic Sections ── */
+        .topic-section { margin-bottom: 40px; scroll-margin-top: 20px; }
+        .topic-header { font-size: 1.3rem; font-weight: 700; color: var(--accent); padding-bottom: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--accent); }
+        .topic-count { font-size: 0.85rem; font-weight: 400; color: var(--text-secondary); }
+
+        /* ── Article Card ── */
+        .article-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px;
+            box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .article-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .article-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+        .article-card h3 a { color: var(--text); text-decoration: none; }
+        .article-card h3 a:hover { color: var(--accent); }
+        .article-meta { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .source-tag { font-size: 0.78rem; padding: 2px 8px; border-radius: 4px; background: var(--tag-bg); color: var(--tag-text); }
+        .en-summary { font-size: 0.92rem; color: var(--text); margin-bottom: 8px; }
+        .zh-summary { font-size: 0.92rem; color: var(--text-secondary); padding-left: 12px; border-left: 3px solid var(--border); margin-bottom: 8px; }
+        .key-points { list-style: none; padding: 0; margin: 8px 0 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .key-points li::before { content: "▸ "; color: var(--accent); }
+        .impact { font-size: 0.85rem; padding: 8px 12px; margin-top: 8px; background: var(--bg-secondary); border-radius: 6px; color: var(--text-secondary); font-style: italic; }
+
+        /* ── Footer ── */
+        footer { text-align: center; padding: 32px 0; margin-top: 40px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* ── Mobile ── */
+        @media (max-width: 900px) {
+            .toc-sidebar {
+                position: fixed; left: -280px; top: 0; width: 260px; height: 100vh;
+                z-index: 99; transition: left 0.3s; box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+            }
+            .toc-sidebar.open { left: 0; }
+            .toc-toggle { display: flex; align-items: center; justify-content: center; }
+            .toc-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 98; }
+            .toc-overlay.show { display: block; }
+            .container { padding: 0 16px; }
+        }
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.5rem; }
+            .article-card { padding: 14px 16px; }
+            .stats-bar { gap: 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- ── TOC Sidebar ── -->
+        <div class="toc-overlay" id="toc-overlay" onclick="closeToc()"></div>
+        <nav class="toc-sidebar" id="toc-sidebar">
+            <h3>📑 Contents</h3>
+            <a href="#top" class="active" data-toc="top">📰 Top</a>
+            
+            <a href="#topic-1" data-toc="topic-1">Large Language Models <small>(3)</small></a>
+            
+            <a href="#topic-2" data-toc="topic-2">AI Research & Breakthroughs <small>(2)</small></a>
+            
+            <a href="#topic-3" data-toc="topic-3">Open Source <small>(1)</small></a>
+            
+            <a href="#topic-4" data-toc="topic-4">AI Business & Funding <small>(5)</small></a>
+            
+            <a href="#topic-5" data-toc="topic-5">Infrastructure & Cloud <small>(2)</small></a>
+            
+            <a href="#topic-6" data-toc="topic-6">Industry Trends & Analysis <small>(12)</small></a>
+            
+            <a href="#topic-7" data-toc="topic-7">AI Ethics & Policy <small>(5)</small></a>
+            
+        </nav>
+
+        <!-- ── Main Content ── -->
+        <div class="content-area">
+            <header id="top">
+                <div class="container">
+                    <h1>🤖 Daily AI Digest</h1>
+                    <p class="subtitle">December 21, 2026 · AI-powered bilingual IT/AI news summary · Auto-generated daily</p>
+                    <div class="header-actions">
+                        <a href="archive/index.html">📚 Archives</a>
+                        <a href="https://github.com" target="_blank">⭐ GitHub</a>
+                        <button onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <!-- Stats -->
+                <div class="stats-bar">
+                    <span>📰 <strong>30</strong> articles</span>
+                    <span>📡 <strong>3</strong> sources</span>
+                    <span>🏷️ <strong>7</strong> topics</span>
+                    <span>🕐 2026-12-21T00:15:42 UTC</span>
+                    <span>🧠 DeepSeek</span>
+                </div>
+
+                <!-- Search & Filter -->
+                <input type="text" class="search-box" id="search" placeholder="🔍 Search articles..." oninput="filterArticles()">
+                <div class="filter-bar" id="filter-bar">
+                    <span class="filter-chip active" onclick="setTopicFilter('all', this)">All</span>
+                    
+                    <span class="filter-chip" onclick="setTopicFilter('Large Language Models', this)">Large Language Models</span>
+                    
+                    <span class="filter-chip" onclick="setTopicFilter('AI Research & Breakthroughs', this)">AI Research & Breakthroughs</span>
+                    
+                    <span class="filter-chip" onclick="setTopicFilter('Open Source', this)">Open Source</span>
+                    
+                    <span class="filter-chip" onclick="setTopicFilter('AI Business & Funding', this)">AI Business & Funding</span>
+                    
+                    <span class="filter-chip" onclick="setTopicFilter('Infrastructure & Cloud', this)">Infrastructure & Cloud</span>
+                    
+                    <span class="filter-chip" onclick="setTopicFilter('Industry Trends & Analysis', this)">Industry Trends & Analysis</span>
+                    
+                    <span class="filter-chip" onclick="setTopicFilter('AI Ethics & Policy', this)">AI Ethics & Policy</span>
+                    
+                </div>
+
+                <!-- Critic Flags Summary (collapsible) -->
+                
+                <details class="flags-box" id="flags-summary">
+                    <summary>⚠️ AI Critic Notes (12 articles flagged — click to expand)</summary>
+                    <ul>
+                        
+                        <li>
+                            <span class="flag-article">Introducing gpt-oss</span>
+                            <br><small>Bias (mild): ["Performance claims ('outperform similarly sized open models', 'strong tool-use capabilities') are attributed only to OpenAI ('claimed', '官方称') without independent benchmarks or acknowledgment of limitations.", 'No counterpoints: no mention of competing open models by name, no caveats about benchmark methodology, safety, or deployment trade-offs.', "Reads slightly like a launch announcement, though the 'claimed' framing partially mitigates this."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">Introducing OpenAI for Government</span>
+                            <br><small>Bias (moderate): ["Uncritical product launch coverage that closely mirrors OpenAI's own press release framing ('most advanced AI tools', 'best-in-class technology', 'in service of the public good') without any independent scrutiny.", "Promotional language ('best-in-class', 'most advanced') presented as fact rather than as the company's claim.", 'No counterpoints: no mention of concerns about AI in government (data privacy, procurement, vendor lock-in, accountability, competing vendors), nor any acknowledgment of limitations.', "Vendor lock-in bias: the item promotes a single company's ecosystem for government adoption with no reference to alternatives or competitive landscape."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">Introducing OpenAI</span>
+                            <br><small>Bias (mild): ["Uncritical repetition of OpenAI's self-description ('most likely to benefit humanity', 'unconstrained by the need to generate financial return') without any counterpoint or acknowledgment that these are aspirational claims, not verified outcomes.", "Reads slightly like a press release: the summary adopts the organization's own framing ('can better focus on positive human impact') as fact rather than attributing it as a stated intention."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">Introducing GPT-5.2</span>
+                            <br><small>Bias (moderate): ["Uncritical product launch coverage: the digest repeats OpenAI's own marketing claims ('most advanced frontier model', 'state-of-the-art performance', 'faster, more reliable') without any independent verification or benchmark citation.", "Missing counterpoints: no mention of limitations, pricing, availability constraints, or competing models from other vendors; 'state-of-the-art' is asserted rather than evidenced.", "Hype inflation: '业界领先水平' (industry-leading) and '最先进' (most advanced) are superlatives lifted directly from the vendor's announcement.", "Reads like a press release: the structure mirrors OpenAI's launch copy, with no editorial framing or caveat that these are vendor-stated claims."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">连盲人都能跟着画眼影了，GPT-Live-1.2到底强在哪？</span>
+                            <br><small>Bias (mild): ["Title uses a sensational, clickbait framing ('连盲人都能跟着画眼影了') that implies a breakthrough capability without evidence or context; it reads as promotional rather than descriptive.", "The headline question 'GPT-Live-1.2到底强在哪？' presumes the product is strong and frames the piece as a showcase rather than an evaluation.", 'No counterpoints or limitations are acknowledged in the provided text — no mention of latency, accuracy, privacy, or competing multimodal models.']</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">美光单季净利472亿美元，HBM盈利为何不及普通内存</span>
+                            <br><small>Factual: ["The summary claims Micron 'gave capacity first to AI giants' (美光把产能先给了AI大厂), but the source never states that Micron prioritized capacity allocation to AI hyperscalers. The source only notes that AI data centers drive price increases, that cloud memory and core data center segments each account for 33% of revenue, and that customers are requesting more DRAM and HBM supply — none of which supports a claim about capacity prioritization."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">给我发律师函的美女老板，被捕了</span>
+                            <br><small>Factual: ["The summary claims the company's account held only 190,000 yuan when a Thai ground operator froze it — this detail does not appear anywhere in the source article (hallucinated).", "The summary states Ma was 'formally detained' (被正式批捕 in the source means formally arrested/approved for arrest), which is a minor mistranslation; the source says she was formally arrested (批捕), not merely detained.", "The summary says the outlet flagged issues 'as early as November 2023' — this is supported, but the summary omits that the lawyer's letter came in March 2024 in response to a February 29, 2024 article; the framing is acceptable but slightly compressed.", "The '82-day, 15% guaranteed return' airfare scheme and 'tens of millions of yuan' solicitation are supported by the source (82天保本15%分红的机票项目, 数千万元大额资金)."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">湖北文旅折戟不足半年，君亭酒店又要换主人了 | 并购一线</span>
+                            <br><small>Factual: ["The summary claims the founder is 82 years old ('82岁创始人'), but the source article never mentions the founder's age or any age figure at all. This is a fabricated detail.", "The summary refers to a '创始人' (founder) seeking a new owner, while the source only identifies controlling shareholder 吴启元 (Wu Qiyuan) as planning a change of control; the source does not describe him as the founder or state his age."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">泽布替尼的继承者来了</span>
+                            <br><small>Bias (mild): ['标题“泽布替尼的继承者来了”及正文“继任序列”“王冠更加稳固”等措辞带有戏剧化、造势色彩，暗示一个尚未披露的继任者已确定，属于对未证实信息的预热式渲染。', '通篇以销售额和“登顶”“王座”等商业排名叙事为主，未提及BTK抑制剂领域的竞争格局（如其他在研或已上市竞品）、泽布替尼面临的专利到期/仿制药压力、安全性或耐药性等局限，缺少平衡视角。', '“首个跻身‘四十亿美元分子’的中国原研药”等表述虽为事实性数据，但整体行文接近企业业绩宣传口径，缺少对增长可持续性的审慎讨论。']</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">在韩国，“先就业，再择业”越来越难了</span>
+                            <br><small>Factual: ["The claim that 'new hires dropped 10.8% over three years' is not supported by the source. The article states youth employment (ages 15-29) fell by 146,000 year-on-year to 3.345 million, marking 49 consecutive months of decline, while total employment rose by 94,000 — no 10.8% figure or three-year new-hire decline appears anywhere in the text."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">告别按token算账，AI生意转向按结果成交</span>
+                            <br><small>Factual: ["The summary's claim about '争夺的不只是调用量，更是在企业智能体工作流里拿到长期卡位权' (competing not just for call volume but for long-term positioning in enterprise agent workflows) is not stated in the source. The article discusses pricing models, cost-per-task comparisons, and shifts in pricing anchors (per-action, compute-time, seat+token), but does not frame the competition as a battle for 'long-term positioning' in enterprise agent workflows. This is an interpretive claim not supported by the source text."]</small>
+                        </li>
+                        
+                        <li>
+                            <span class="flag-article">升级！北京日报智源GEO首批加入百度百科可信知识共建联盟</span>
+                            <br><small>Factual: ["The summary states the prior trusted-knowledge ecosystem agreement was in 'September 2026', but the source says the cooperation began in September of the current year (今年9月22日, i.e., September 2025), with no year 2026 attached to that agreement. The only 2026 date in the source refers to Xixinglong Street's reopening as '前门·长巷里' in September 2026."]</small>
+                        </li>
+                        
+                    </ul>
+                </details>
+                
+
+                <!-- Legend -->
+                <div style="margin-bottom: 20px; font-size: 0.78rem; color: var(--text-secondary); display: flex; gap: 14px; flex-wrap: wrap;">
+                    <span class="critic-badge factual">🔴 Factual</span> 事实可能不准
+                    <span class="critic-badge bias">🟡 Bias</span> 有营销/偏见
+                    <span class="critic-badge safety">🟣 Safety</span> 内容安全
+                    <span class="critic-badge privacy">🟢 Privacy</span> 有隐私信息
+                </div>
+
+                <!-- Topic Sections -->
+                
+                <section class="topic-section" data-topic="Large Language Models" id="topic-1">
+                    <h2 class="topic-header">Large Language Models <span class="topic-count">(3)</span></h2>
+                    
+                    <article class="article-card" data-topic="Large Language Models">
+                        <h3><a href="https://openai.com/index/introducing-gpt-5-2" target="_blank" rel="noopener">Introducing GPT-5.2</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">OpenAI Blog</span>
+                            <span class="critic-badges">
+                                
+                                
+                                <span class="critic-badge bias" title="Bias level: moderate — Uncritical product launch coverage: the digest repeats OpenAI's own marketing claims ('most advanced frontier model', 'state-of-the-art performance', 'faster, more reliable') without any independent verification or benchmark citation.; Missing counterpoints: no mention of limitations, pricing, availability constraints, or competing models from other vendors; 'state-of-the-art' is asserted rather than evidenced.; Hype inflation: '业界领先水平' (industry-leading) and '最先进' (most advanced) are superlatives lifted directly from the vendor's announcement.; Reads like a press release: the structure mirrors OpenAI's launch copy, with no editorial framing or caveat that these are vendor-stated claims.">🟡 Bias</span>
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">OpenAI has announced GPT-5.2, which it describes as its most advanced frontier model for everyday professional work. The model claims state-of-the-art performance in reasoning, long-context understanding, coding, and vision, and is available in both ChatGPT and the OpenAI API to support faster, more reliable agentic workflows.</p>
+                        <p class="zh-summary">OpenAI 发布了 GPT-5.2，号称是目前面向日常专业工作最先进的前沿模型。它在推理、长上下文理解、编程和视觉能力上都达到了业界领先水平，并已在 ChatGPT 和 OpenAI API 中上线，主打更快、更可靠的智能体工作流。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>GPT-5.2 is positioned as OpenAI's most advanced frontier model for everyday professional work.</li>
+                            
+                            <li>It claims state-of-the-art reasoning, long-context understanding, coding, and vision capabilities.</li>
+                            
+                            <li>The model is available in ChatGPT and the OpenAI API, targeting faster and more reliable agentic workflows.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> Developers building agentic applications should evaluate GPT-5.2 for long-context and coding-heavy pipelines, as OpenAI is explicitly positioning it as the default frontier model for production professional workflows.<br>🇨🇳 对于构建智能体应用的开发者来说，GPT-5.2 值得在长上下文和编程密集型流程中重点评估，因为 OpenAI 已明确将其定位为生产级专业工作流的主力前沿模型。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Large Language Models">
+                        <h3><a href="https://www.tmtpost.com/8246629.html" target="_blank" rel="noopener">连盲人都能跟着画眼影了，GPT-Live-1.2到底强在哪？</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                
+                                <span class="critic-badge bias" title="Bias level: mild — Title uses a sensational, clickbait framing ('连盲人都能跟着画眼影了') that implies a breakthrough capability without evidence or context; it reads as promotional rather than descriptive.; The headline question 'GPT-Live-1.2到底强在哪？' presumes the product is strong and frames the piece as a showcase rather than an evaluation.; No counterpoints or limitations are acknowledged in the provided text — no mention of latency, accuracy, privacy, or competing multimodal models.">🟡 Bias</span>
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">一心三用，边听边看边说</p>
+                        <p class="zh-summary">一心三用，边听边看边说</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Large Language Models">
+                        <h3><a href="https://www.tmtpost.com/8246734.html" target="_blank" rel="noopener">打工人自述：WorkBuddy、千问办公、豆包工作，谁更懂我？</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">五位重度用户的产品观察。</p>
+                        <p class="zh-summary">五位重度用户的产品观察。</p>
+                        
+                        
+                    </article>
+                    
+                </section>
+                
+                <section class="topic-section" data-topic="AI Research & Breakthroughs" id="topic-2">
+                    <h2 class="topic-header">AI Research & Breakthroughs <span class="topic-count">(2)</span></h2>
+                    
+                    <article class="article-card" data-topic="AI Research & Breakthroughs">
+                        <h3><a href="https://openai.com/index/introducing-indqa" target="_blank" rel="noopener">Introducing IndQA</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">OpenAI Blog</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">OpenAI has launched IndQA, a new benchmark designed to evaluate AI systems' performance in Indian languages. Developed with domain experts, the benchmark assesses cultural understanding and reasoning across 12 languages and 10 knowledge areas.</p>
+                        <p class="zh-summary">OpenAI 推出了 IndQA，一个专门评估 AI 系统在印度语言中表现的新基准。该基准由领域专家参与构建，覆盖 12 种语言和 10 个知识领域，重点考察模型的文化理解与推理能力。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>IndQA is a new benchmark for evaluating AI systems in Indian languages.</li>
+                            
+                            <li>It was built with domain experts to test cultural understanding and reasoning.</li>
+                            
+                            <li>The benchmark covers 12 languages and 10 knowledge areas.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> This benchmark gives developers a structured way to measure and improve multilingual AI performance and cultural competence for Indian-language users.<br>🇨🇳 该基准为开发者提供了衡量和提升多语言 AI 性能及文化适应能力的有力工具，尤其面向印度语言用户。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Research & Breakthroughs">
+                        <h3><a href="https://www.huxiu.com/article/4915138.html" target="_blank" rel="noopener">泽布替尼的继承者来了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                <span class="critic-badge bias" title="Bias level: mild — 标题“泽布替尼的继承者来了”及正文“继任序列”“王冠更加稳固”等措辞带有戏剧化、造势色彩，暗示一个尚未披露的继任者已确定，属于对未证实信息的预热式渲染。; 通篇以销售额和“登顶”“王座”等商业排名叙事为主，未提及BTK抑制剂领域的竞争格局（如其他在研或已上市竞品）、泽布替尼面临的专利到期/仿制药压力、安全性或耐药性等局限，缺少平衡视角。; “首个跻身‘四十亿美元分子’的中国原研药”等表述虽为事实性数据，但整体行文接近企业业绩宣传口径，缺少对增长可持续性的审慎讨论。">🟡 Bias</span>
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">2025年，泽布替尼全球销售额站上280.67亿元，同比增长48.8%，成为首个跻身“四十亿美元分子”的中国原研药，也在这一年正式登顶全球最畅销的BTK抑制剂。2026年前三季度泽布替尼王冠更加稳固，同比增长28.1%，全球销售额达到255.51亿元。就在它继续稳固王座之际，一个名字已经悄然排到了继任序列的最...... 本文来自微信公众号： 医曜 ，作者：颜松 2025年，泽布替尼全球销售额站上280.67亿元，同比增长48.8%，成为首个跻身“四十亿美元分子”的中国原研药，也在这一年正式登顶全球最畅销的BTK抑制剂。 2026年前三季度泽布替尼王冠更加稳固，同比增长28.1%，全球销售额达</p>
+                        <p class="zh-summary">2025年，泽布替尼全球销售额站上280.67亿元，同比增长48.8%，成为首个跻身“四十亿美元分子”的中国原研药，也在这一年正式登顶全球最畅销的BTK抑制剂。2026年前三季度泽布替尼王冠更加稳固，同比增长28.1%，全球销售额达到255.51亿元。就在它继续稳固王座之际，一个名字已经悄然排到了继任序列的最...... 本文来自微信公众号： 医曜 ，作者：颜松 2025年，泽布替尼全球销售额站上280.67亿元，同比增长48.8%，成为首个跻身“四十亿美元分子”的中国原研药，也在这一年正式登顶全球最畅销的BTK抑制剂。 2026年前三季度泽布替尼王冠更加稳固，同比增长28.1%，全球销售额达</p>
+                        
+                        
+                    </article>
+                    
+                </section>
+                
+                <section class="topic-section" data-topic="Open Source" id="topic-3">
+                    <h2 class="topic-header">Open Source <span class="topic-count">(1)</span></h2>
+                    
+                    <article class="article-card" data-topic="Open Source">
+                        <h3><a href="https://openai.com/index/introducing-gpt-oss" target="_blank" rel="noopener">Introducing gpt-oss</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">OpenAI Blog</span>
+                            <span class="critic-badges">
+                                
+                                
+                                <span class="critic-badge bias" title="Bias level: mild — Performance claims ('outperform similarly sized open models', 'strong tool-use capabilities') are attributed only to OpenAI ('claimed', '官方称') without independent benchmarks or acknowledgment of limitations.; No counterpoints: no mention of competing open models by name, no caveats about benchmark methodology, safety, or deployment trade-offs.; Reads slightly like a launch announcement, though the 'claimed' framing partially mitigates this.">🟡 Bias</span>
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">OpenAI has released gpt-oss-120b and gpt-oss-20b, two open-weight language models under the Apache 2.0 license. The models are claimed to outperform similarly sized open models on reasoning tasks, show strong tool-use capabilities, and be optimized for efficient deployment on consumer hardware at low cost.</p>
+                        <p class="zh-summary">OpenAI 正式开源了 gpt-oss-120b 和 gpt-oss-20b 两款开放权重语言模型，采用宽松的 Apache 2.0 许可证。官方称它们在推理任务上优于同尺寸开源模型，工具调用能力出色，并且针对消费级硬件做了高效部署优化，成本很低。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>Two open-weight models released: gpt-oss-120b and gpt-oss-20b</li>
+                            
+                            <li>Licensed under Apache 2.0, allowing broad commercial and modification use</li>
+                            
+                            <li>Claimed to outperform similarly sized open models on reasoning tasks</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> This gives developers a permissively licensed, locally deployable alternative to closed models, potentially lowering costs and enabling on-device or self-hosted AI applications.<br>🇨🇳 这为开发者提供了一个许可证宽松、可本地部署的闭源模型替代方案，有望降低使用成本，并推动端侧或自托管 AI 应用的落地。</div>
+                        
+                    </article>
+                    
+                </section>
+                
+                <section class="topic-section" data-topic="AI Business & Funding" id="topic-4">
+                    <h2 class="topic-header">AI Business & Funding <span class="topic-count">(5)</span></h2>
+                    
+                    <article class="article-card" data-topic="AI Business & Funding">
+                        <h3><a href="https://openai.com/index/openai-for-ireland" target="_blank" rel="noopener">Introducing OpenAI for Ireland</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">OpenAI Blog</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">OpenAI has launched OpenAI for Ireland, a program developed in partnership with the Irish Government, Dogpatch Labs, and Patch. The initiative aims to help small and medium-sized enterprises, founders, and young builders use AI to innovate, boost productivity, and create the next generation of Irish tech startups.</p>
+                        <p class="zh-summary">OpenAI 宣布推出“OpenAI for Ireland”计划，携手爱尔兰政府、Dogpatch Labs 和 Patch 共同落地。该项目面向中小企业、创业者和年轻开发者，帮助他们用 AI 提升效率、推动创新，并孵化下一代爱尔兰科技创业公司。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>OpenAI for Ireland is a partnership with the Irish Government, Dogpatch Labs, and Patch.</li>
+                            
+                            <li>The program targets SMEs, founders, and young builders.</li>
+                            
+                            <li>Goals include AI-driven innovation, productivity gains, and building the next generation of Irish tech startups.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> This signals OpenAI's continued push into government-backed, country-level AI adoption programs, creating potential opportunities for local developers and startups to access AI tools and support.<br>🇨🇳 这表明 OpenAI 正持续加码政府支持的国家级 AI 普及项目，本地开发者和创业公司有望借此获得 AI 工具与资源支持。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Business & Funding">
+                        <h3><a href="https://www.tmtpost.com/8246974.html" target="_blank" rel="noopener">腾讯济安指数这次换了谁：第28期名单揭晓</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">行业结构方面，医药生物制造业、电气机械和自动化设备制造业增配较为明显，公用事业、电子元件及电子专用材料制造业相应减配。调样为按规则执行的定期操作，不构成对调入或调出公司的投资评价。</p>
+                        <p class="zh-summary">行业结构方面，医药生物制造业、电气机械和自动化设备制造业增配较为明显，公用事业、电子元件及电子专用材料制造业相应减配。调样为按规则执行的定期操作，不构成对调入或调出公司的投资评价。</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Business & Funding">
+                        <h3><a href="https://www.tmtpost.com/8247172.html" target="_blank" rel="noopener">湖北文旅折戟不足半年，君亭酒店又要换主人了 | 并购一线</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                <span class="critic-badge factual" title="The summary claims the founder is 82 years old ('82岁创始人'), but the source article never mentions the founder's age or any age figure at all. This is a fabricated detail.; The summary refers to a '创始人' (founder) seeking a new owner, while the source only identifies controlling shareholder 吴启元 (Wu Qiyuan) as planning a change of control; the source does not describe him as the founder or state his age.">🔴 Factual</span>
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">82岁创始人再寻新东家</p>
+                        <p class="zh-summary">82岁创始人再寻新东家</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Business & Funding">
+                        <h3><a href="https://www.huxiu.com/article/4915137.html" target="_blank" rel="noopener">段永平去给纽约泡泡玛特剪彩了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">12月18日，段永平在纽约第五大道买了一套盲盒。买的是泡泡玛特旗下小野（HIRONO）的雾中人系列毛绒公仔挂件，一套六盒，按照美国官网定价计算，约180美元。当天，段永平和泡泡玛特创始人王宁一起，为新开设的旗舰店剪彩。一年前，段永平还在公开表示，自己不会投资泡泡玛特。他无法理解人们为什么需要这些玩偶，也不知道...... 本文来自微信公众号： 涌流商业 ，作者：林耕 12月18日，段永平在纽约第五大道买了一套盲盒。 买的是泡泡玛特旗下小野（HIRONO）的雾中人系列毛绒公仔挂件，一套六盒，按照美国官网定价计算，约180美元。当天，段永平和泡泡玛特创始人王宁一起，为新开设的旗舰店剪彩。 一年前，</p>
+                        <p class="zh-summary">12月18日，段永平在纽约第五大道买了一套盲盒。买的是泡泡玛特旗下小野（HIRONO）的雾中人系列毛绒公仔挂件，一套六盒，按照美国官网定价计算，约180美元。当天，段永平和泡泡玛特创始人王宁一起，为新开设的旗舰店剪彩。一年前，段永平还在公开表示，自己不会投资泡泡玛特。他无法理解人们为什么需要这些玩偶，也不知道...... 本文来自微信公众号： 涌流商业 ，作者：林耕 12月18日，段永平在纽约第五大道买了一套盲盒。 买的是泡泡玛特旗下小野（HIRONO）的雾中人系列毛绒公仔挂件，一套六盒，按照美国官网定价计算，约180美元。当天，段永平和泡泡玛特创始人王宁一起，为新开设的旗舰店剪彩。 一年前，</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Business & Funding">
+                        <h3><a href="https://www.tmtpost.com/8246993.html" target="_blank" rel="noopener">告别按token算账，AI生意转向按结果成交</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                <span class="critic-badge factual" title="The summary's claim about '争夺的不只是调用量，更是在企业智能体工作流里拿到长期卡位权' (competing not just for call volume but for long-term positioning in enterprise agent workflows) is not stated in the source. The article discusses pricing models, cost-per-task comparisons, and shifts in pricing anchors (per-action, compute-time, seat+token), but does not frame the competition as a battle for 'long-term positioning' in enterprise agent workflows. This is an interpretive claim not supported by the source text.">🔴 Factual</span>
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">争夺的不只是调用量，更是在企业智能体工作流里拿到长期卡位权。</p>
+                        <p class="zh-summary">争夺的不只是调用量，更是在企业智能体工作流里拿到长期卡位权。</p>
+                        
+                        
+                    </article>
+                    
+                </section>
+                
+                <section class="topic-section" data-topic="Infrastructure & Cloud" id="topic-5">
+                    <h2 class="topic-header">Infrastructure & Cloud <span class="topic-count">(2)</span></h2>
+                    
+                    <article class="article-card" data-topic="Infrastructure & Cloud">
+                        <h3><a href="https://www.tmtpost.com/8246915.html" target="_blank" rel="noopener">美光单季净利472亿美元，HBM盈利为何不及普通内存</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                <span class="critic-badge factual" title="The summary claims Micron 'gave capacity first to AI giants' (美光把产能先给了AI大厂), but the source never states that Micron prioritized capacity allocation to AI hyperscalers. The source only notes that AI data centers drive price increases, that cloud memory and core data center segments each account for 33% of revenue, and that customers are requesting more DRAM and HBM supply — none of which supports a claim about capacity prioritization.">🔴 Factual</span>
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">美光把产能先给了AI大厂。</p>
+                        <p class="zh-summary">美光把产能先给了AI大厂。</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Infrastructure & Cloud">
+                        <h3><a href="https://www.tmtpost.com/8246814.html" target="_blank" rel="noopener">卖算力的地平线，开始反思算力崇拜了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">地平线宣布调整芯片算力标注口径，在反思行业过度营销的同时，余凯正试图寻找新的评价标准。</p>
+                        <p class="zh-summary">地平线宣布调整芯片算力标注口径，在反思行业过度营销的同时，余凯正试图寻找新的评价标准。</p>
+                        
+                        
+                    </article>
+                    
+                </section>
+                
+                <section class="topic-section" data-topic="Industry Trends & Analysis" id="topic-6">
+                    <h2 class="topic-header">Industry Trends & Analysis <span class="topic-count">(12)</span></h2>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://openai.com/index/introducing-openai" target="_blank" rel="noopener">Introducing OpenAI</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">OpenAI Blog</span>
+                            <span class="critic-badges">
+                                
+                                
+                                <span class="critic-badge bias" title="Bias level: mild — Uncritical repetition of OpenAI's self-description ('most likely to benefit humanity', 'unconstrained by the need to generate financial return') without any counterpoint or acknowledgment that these are aspirational claims, not verified outcomes.; Reads slightly like a press release: the summary adopts the organization's own framing ('can better focus on positive human impact') as fact rather than attributing it as a stated intention.">🟡 Bias</span>
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">OpenAI announced its founding as a non-profit artificial intelligence research company. Its stated goal is to advance digital intelligence in a way most likely to benefit humanity as a whole, unconstrained by the need to generate financial return. Because its research is free from financial obligations, the organization says it can better focus on positive human impact.</p>
+                        <p class="zh-summary">OpenAI 正式宣布成立，定位为一家非营利性人工智能研究机构。其目标是推动数字智能的发展，使其最大程度地造福全人类，而不受盈利需求的束缚。由于研究不受财务义务牵制，团队表示可以更专注于对人类产生积极影响。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>OpenAI is established as a non-profit AI research company.</li>
+                            
+                            <li>Its mission is to advance digital intelligence for the benefit of humanity as a whole.</li>
+                            
+                            <li>Research is explicitly not constrained by financial return obligations.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> This marks the entry of a well-funded, mission-driven non-profit into frontier AI research, signaling that safety- and benefit-oriented agendas would compete alongside commercial labs for talent and influence.<br>🇨🇳 这标志着资金充足、使命驱动的非营利机构正式入局前沿 AI 研究，意味着以安全与人类福祉为导向的路线将与商业实验室在人才和话语权上展开竞争。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915115.html" target="_blank" rel="noopener">蒙特雷，为什么成了墨西哥的工业资本之都？</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">1882年8月，一条从美国得克萨斯州拉雷多延伸过来的铁路，终于修到了墨西哥北部城市蒙特雷。当地商人期待已久的好日子似乎就要来了。然而，两年之后，蒙特雷的商界已经开始抱怨，铁路带来的繁荣远远低于他们的预期。又过了两年，当地商会专门出了一份报告，分析经济持续低迷的原因。报告里描述了一个颇为有趣的消费场景。一位蒙特...... 本文来自微信公众号： 好望角view ，作者：好望角出海编辑部 1882年8月，一条从美国得克萨斯州拉雷多延伸过来的铁路，终于修到了墨西哥北部城市蒙特雷。 当地商人期待已久的好日子似乎就要来了。 然而，两年之后，蒙特雷的商界已经开始抱怨，铁路带来的繁荣远远低于他们的预期。又过</p>
+                        <p class="zh-summary">1882年8月，一条从美国得克萨斯州拉雷多延伸过来的铁路，终于修到了墨西哥北部城市蒙特雷。当地商人期待已久的好日子似乎就要来了。然而，两年之后，蒙特雷的商界已经开始抱怨，铁路带来的繁荣远远低于他们的预期。又过了两年，当地商会专门出了一份报告，分析经济持续低迷的原因。报告里描述了一个颇为有趣的消费场景。一位蒙特...... 本文来自微信公众号： 好望角view ，作者：好望角出海编辑部 1882年8月，一条从美国得克萨斯州拉雷多延伸过来的铁路，终于修到了墨西哥北部城市蒙特雷。 当地商人期待已久的好日子似乎就要来了。 然而，两年之后，蒙特雷的商界已经开始抱怨，铁路带来的繁荣远远低于他们的预期。又过</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915139.html" target="_blank" rel="noopener">给我发律师函的美女老板，被捕了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                <span class="critic-badge factual" title="The summary claims the company's account held only 190,000 yuan when a Thai ground operator froze it — this detail does not appear anywhere in the source article (hallucinated).; The summary states Ma was 'formally detained' (被正式批捕 in the source means formally arrested/approved for arrest), which is a minor mistranslation; the source says she was formally arrested (批捕), not merely detained.; The summary says the outlet flagged issues 'as early as November 2023' — this is supported, but the summary omits that the lawyer's letter came in March 2024 in response to a February 29, 2024 article; the framing is acceptable but slightly compressed.; The '82-day, 15% guaranteed return' airfare scheme and 'tens of millions of yuan' solicitation are supported by the source (82天保本15%分红的机票项目, 数千万元大额资金).">🔴 Factual</span>
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">Ma Liping, the 90s-born founder of travel platform Moyu Travel (墨鱼旅行), was arrested at Shanghai Pudong Airport on November 5 while attempting to flee, and has since been formally detained. The article recounts how the author's outlet had flagged Moyu's unlicensed outbound-tour operations and unregulated third-party fund pool as early as November 2023, drawing a lawyer's letter and repeated defamation complaints—complaints that intensified in May, just before Ma allegedly solicited tens of millions of yuan from acquaintances via a '82-day, 15% guaranteed return' airfare scheme. Despite claims of nearly 200 million yuan in cumulative funding, the company's account reportedly held only 190,000 yuan when a Thai ground operator froze it.</p>
+                        <p class="zh-summary">90后美女老板、墨鱼旅行创始人马丽萍11月5日凌晨在浦东机场试图潜逃时被警方控制，近期已被正式批捕。文章回顾了作者所在媒体早在2023年11月就质疑其无出境游资质、第三方资金池缺乏监管，随后收到律师函与连环投诉；而这些投诉恰恰发生在马丽萍向熟人圈推销“82天保本15%分红”机票项目、准备收割数千万元资金之前。号称累计融资近两亿元的平台，被泰国地接社冻结账户时账上只剩19万元。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>Moyu Travel founder Ma Liping was detained at Shanghai Pudong Airport on Nov 5 while attempting to flee and has been formally arrested.</li>
+                            
+                            <li>The outlet first questioned Moyu in Nov 2023 over unlicensed outbound-tour operations and an unregulated third-party fund pool; the company was later ordered to suspend business and fined by the Baoshan District culture and tourism bureau.</li>
+                            
+                            <li>In May, three defamation complaints targeting the two-year-old articles were filed and quickly rejected by the platform—allegedly an attempt to bury evidence before raising tens of millions of yuan.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> A cautionary case for founders and investors: hype-driven 'fund pool' business models in consumer platforms can mask insolvency, and media scrutiny plus regulatory records are often the earliest reliable warning signals.<br>🇨🇳 对创业者和投资人是一记警钟：靠概念和资金池撑起来的平台可能早已资不抵债，而媒体质疑与公开监管记录往往是最早的可靠预警信号。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915128.html" target="_blank" rel="noopener">男明星开始抢户外博主的工作了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">Chinese male celebrities are increasingly producing their own outdoor content—cycling, hiking, and mountaineering—turning personal hobbies into standalone content IPs such as Wu Lei's cycling series and Li Xian's travel vlogs. Driven by fewer drama productions and the risks of variety shows, this trend lets them reclaim narrative control and build new commercial value, with single episodes reaching over 100 million views on Douyin.</p>
+                        <p class="zh-summary">内娱男明星正集体“下野”：吴磊骑行、李现徒步、王一博攀岩，把个人爱好做成了独立于影视综艺之外的内容IP，单集播放量甚至破亿。在长剧减产、综艺风险高的当下，户外成了他们拿回叙事权、拓展商业价值的最优解。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>Wu Lei's cycling series 'Qi You Ci Li' is in its fourth season with single episodes exceeding 100 million views on Douyin; Li Xian's 'Xian Zai Jian Shan Hai' vlogs and Wang Yibo's exploration documentary 'Tan Suo Xin Jing' follow similar models.</li>
+                            
+                            <li>Unlike past promotional vlogs, these are self-initiated content IPs with fixed themes, serialized updates, and production quality approaching professional documentaries and variety shows.</li>
+                            
+                            <li>Declining drama production and the reputational risk of variety shows push young male actors toward outdoor content as a low-risk, high-reward way to control their public image.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> For content creators and media practitioners, this signals that celebrity-led, self-produced vertical content IPs are becoming a competitive force in the outdoor/lifestyle creator economy, raising the bar for independent outdoor bloggers.<br>🇨🇳 对内容创作者和媒体从业者来说，明星自制的垂直内容IP正在成为户外生活方式赛道的新竞争者，独立户外博主的生存空间和内容门槛都将被重新定义。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915132.html" target="_blank" rel="noopener">李斌这一次，可能高估了旅行车</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">2026年前11个月，中国汽车市场上有两款旅行车，销量只相差1405辆。一款是售价30万元以上的享界S9T，另一款是起售价11万多元的比亚迪海豹06 DM-i旅行版。按照盖世汽车整理的乘联会批发销量数据，两款车分别卖出14025辆和12620辆。但在各自所属的车系内部，享界S9T的销量占比达到68.8%，海豹...... 本文来自微信公众号： 汽车财报 ，作者：汽车财报工作室 2026年前11个月，中国汽车市场上有两款旅行车，销量只相差1405辆。 一款是售价30万元以上的享界S9T，另一款是起售价11万多元的比亚迪海豹06 DM-i旅行版。 按照盖世汽车整理的乘联会批发销量数据，两款车分别卖</p>
+                        <p class="zh-summary">2026年前11个月，中国汽车市场上有两款旅行车，销量只相差1405辆。一款是售价30万元以上的享界S9T，另一款是起售价11万多元的比亚迪海豹06 DM-i旅行版。按照盖世汽车整理的乘联会批发销量数据，两款车分别卖出14025辆和12620辆。但在各自所属的车系内部，享界S9T的销量占比达到68.8%，海豹...... 本文来自微信公众号： 汽车财报 ，作者：汽车财报工作室 2026年前11个月，中国汽车市场上有两款旅行车，销量只相差1405辆。 一款是售价30万元以上的享界S9T，另一款是起售价11万多元的比亚迪海豹06 DM-i旅行版。 按照盖世汽车整理的乘联会批发销量数据，两款车分别卖</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915133.html" target="_blank" rel="noopener">机构媒体沦为GEO的铺量垃圾场</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">当越来越多的人开始向豆包、DeepSeek、ChatGPT提问，品牌自然希望自己的名字能出现在AI的答案和推荐里。不久前，一家企业进行GEO（生成式引擎优化）项目招标，竟然吸引了100多家企业参与竞标。今年的媒体和广告行业会议上，GEO更是一个绕不开的热词。新技术催生新需求，越来越多的企业和品牌扎堆采购GEO...... 本文来自微信公众号： Mulan看世界 ，作者：Mulan往里走 当越来越多的人开始向豆包、DeepSeek、ChatGPT提问，品牌自然希望自己的名字能出现在AI的答案和推荐里。 不久前，一家企业进行GEO（生成式引擎优化）项目招标，竟然吸引了100多家企业参与竞标。今年的</p>
+                        <p class="zh-summary">当越来越多的人开始向豆包、DeepSeek、ChatGPT提问，品牌自然希望自己的名字能出现在AI的答案和推荐里。不久前，一家企业进行GEO（生成式引擎优化）项目招标，竟然吸引了100多家企业参与竞标。今年的媒体和广告行业会议上，GEO更是一个绕不开的热词。新技术催生新需求，越来越多的企业和品牌扎堆采购GEO...... 本文来自微信公众号： Mulan看世界 ，作者：Mulan往里走 当越来越多的人开始向豆包、DeepSeek、ChatGPT提问，品牌自然希望自己的名字能出现在AI的答案和推荐里。 不久前，一家企业进行GEO（生成式引擎优化）项目招标，竟然吸引了100多家企业参与竞标。今年的</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915127.html" target="_blank" rel="noopener">当AI成为金融风险：技术革命的另一张账单</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">AI投资热潮可能在短期内推高电力、设备和建筑成本，而AI技术的广泛应用，又可能在较长时期提高生产率、降低生产成本11月13日，美联储公布了新一期的《金融稳定报告》。这份报告通常关注利率、杠杆、信用风险等金融问题，然而，这一期报告中，AI却成为了最受瞩目的关键词。根据这份报告披露的信息，纽约联储工作人员于9月至...... 本文来自微信公众号： 经济观察报观察家 ，作者：经观观察家 AI投资热潮可能在短期内推高电力、设备和建筑成本，而AI技术的广泛应用，又可能在较长时期提高生产率、降低生产成本 11月13日，美联储公布了新一期的《金融稳定报告》。这份报告通常关注利率、杠杆、信用风险等金融问题，然</p>
+                        <p class="zh-summary">AI投资热潮可能在短期内推高电力、设备和建筑成本，而AI技术的广泛应用，又可能在较长时期提高生产率、降低生产成本11月13日，美联储公布了新一期的《金融稳定报告》。这份报告通常关注利率、杠杆、信用风险等金融问题，然而，这一期报告中，AI却成为了最受瞩目的关键词。根据这份报告披露的信息，纽约联储工作人员于9月至...... 本文来自微信公众号： 经济观察报观察家 ，作者：经观观察家 AI投资热潮可能在短期内推高电力、设备和建筑成本，而AI技术的广泛应用，又可能在较长时期提高生产率、降低生产成本 11月13日，美联储公布了新一期的《金融稳定报告》。这份报告通常关注利率、杠杆、信用风险等金融问题，然</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.tmtpost.com/8247069.html" target="_blank" rel="noopener">当AI不再稀缺，什么才是最值钱的资源？</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">Speaking at the 2027 WAIC Hong Kong event, Founders Space founder Steve Hoffman argued that as AI drives down production costs and enables one-person companies to create Hollywood-grade content, the truly scarce resources become distribution channels and the ability to discover new demand. He noted that distribution remains concentrated among a few platforms, and that AI chatbots and agent platforms may emerge as new distribution channels, while one-person companies should be a starting point rather than an end state because talent quality and original ideas still determine competitive advantage.</p>
+                        <p class="zh-summary">在2027 WAIC香港全球启新盛会上，Founders Space创始人Steve Hoffman指出：AI让内容生产和创业门槛大幅降低，一人公司甚至能以极低成本做出好莱坞级作品，但真正稀缺的仍是分发渠道和发现新需求的能力。分发权依然掌握在少数平台手中，而AI聊天机器人和智能体平台有望成为新的分发入口；同时他认为一人公司只是起点而非终点，人才质量和原创想法才是真正的竞争壁垒。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>AI lowers production and startup barriers, but when everyone has similar capabilities, competition does not become easier.</li>
+                            
+                            <li>Content production is being democratized, yet distribution channels remain concentrated in the hands of a few companies.</li>
+                            
+                            <li>AI chatbots and agent platforms could become new distribution channels for tasks and commercial orders, not just information and content.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> For developers and AI practitioners, this signals that building on top of commoditized models is not a moat—value will accrue to those who own user entry points, distribution, and deep domain insight into unmet needs.<br>🇨🇳 对开发者和AI从业者而言，这意味着单纯基于同质化模型做产品很难形成壁垒，真正的价值将流向掌握用户入口、分发渠道以及对未满足需求有深刻洞察的人。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915141.html" target="_blank" rel="noopener">幸运咖万店之后，“雪王”的第二曲线断了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">年初和年末，资深加盟商两次公开喊话，蜜雪集团终于向内部动刀了。12月17日，经多家媒体报道确认，幸运咖中国大区CEO潘国飞卸任。在外界看来，这次紧急换帅是对加盟商不满的回应。过去两年，幸运咖借助蜜雪集团的体系优势狂飙突进，2025年11月24日门店破万家，成为继瑞幸、库迪之后，第三个挤进“万店俱乐部”的连锁咖...... 本文来自微信公众号： 斑马消费 ，作者：陈碧婷 年初和年末，资深加盟商两次公开喊话，蜜雪集团终于向内部动刀了。 12月17日，经多家媒体报道确认，幸运咖中国大区CEO潘国飞卸任。在外界看来，这次紧急换帅是对加盟商不满的回应。 过去两年，幸运咖借助蜜雪集团的体系优势狂飙突进，2</p>
+                        <p class="zh-summary">年初和年末，资深加盟商两次公开喊话，蜜雪集团终于向内部动刀了。12月17日，经多家媒体报道确认，幸运咖中国大区CEO潘国飞卸任。在外界看来，这次紧急换帅是对加盟商不满的回应。过去两年，幸运咖借助蜜雪集团的体系优势狂飙突进，2025年11月24日门店破万家，成为继瑞幸、库迪之后，第三个挤进“万店俱乐部”的连锁咖...... 本文来自微信公众号： 斑马消费 ，作者：陈碧婷 年初和年末，资深加盟商两次公开喊话，蜜雪集团终于向内部动刀了。 12月17日，经多家媒体报道确认，幸运咖中国大区CEO潘国飞卸任。在外界看来，这次紧急换帅是对加盟商不满的回应。 过去两年，幸运咖借助蜜雪集团的体系优势狂飙突进，2</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4914431.html" target="_blank" rel="noopener">字节这步棋，赌大了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">出品｜虎嗅黄青春频道作者｜商业消费主笔黄青春题图｜视觉中国12 月 16 日，火山引擎总裁谭待在 FORCE 原动力大会甩出的 AI 成绩单，直接把字节跳动焊死在中国 AI 商业化第一梯队：豆包大模型日均 Token 调用量破 400 万亿，同比翻 6 倍；截至 11 月底，大模型业务 ARR（年度经常性收入...... 出品｜虎嗅黄青春频道 作者｜商业消费主笔 黄青春 题图｜视觉中国 12 月 16 日，火山引擎总裁谭待在 FORCE 原动力大会甩出的 AI 成绩单，直接把字节跳动焊死在中国 AI 商业化第一梯队： 豆包大模型日均 Token 调用量破 400 万亿， 同比翻 6 倍；截至 </p>
+                        <p class="zh-summary">出品｜虎嗅黄青春频道作者｜商业消费主笔黄青春题图｜视觉中国12 月 16 日，火山引擎总裁谭待在 FORCE 原动力大会甩出的 AI 成绩单，直接把字节跳动焊死在中国 AI 商业化第一梯队：豆包大模型日均 Token 调用量破 400 万亿，同比翻 6 倍；截至 11 月底，大模型业务 ARR（年度经常性收入...... 出品｜虎嗅黄青春频道 作者｜商业消费主笔 黄青春 题图｜视觉中国 12 月 16 日，火山引擎总裁谭待在 FORCE 原动力大会甩出的 AI 成绩单，直接把字节跳动焊死在中国 AI 商业化第一梯队： 豆包大模型日均 Token 调用量破 400 万亿， 同比翻 6 倍；截至 </p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915134.html" target="_blank" rel="noopener">在韩国，“先就业，再择业”越来越难了</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                <span class="critic-badge factual" title="The claim that 'new hires dropped 10.8% over three years' is not supported by the source. The article states youth employment (ages 15-29) fell by 146,000 year-on-year to 3.345 million, marking 49 consecutive months of decline, while total employment rose by 94,000 — no 10.8% figure or three-year new-hire decline appears anywhere in the text.">🔴 Factual</span>
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">A Hyundai Motor 2026 recruitment guide requires applicants to document prior work experience while warning in red that even experienced hires will be counted as first-year employees, creating a class of 'second-hand newcomers' in Korea. Bank of Korea research shows the annual probability of young workers moving from SMEs to large-firm long-term jobs fell from about 3.5% (2014-2019) to 1.6% (2023-2024), while new hires dropped 10.8% over three years even as net employment grew.</p>
+                        <p class="zh-summary">现代汽车2026年招聘指南要求应聘者提供工作经历证明，却又用红字提醒“有经验也按新人算工龄”，催生了韩国特有的“二手新人”群体。韩国央行数据显示，青年从中小企业跳进大企业长期岗位的年转换概率已从3.5%腰斩至1.6%；更扎心的是，三年间新招聘岗位少了近70万个，而半导体等拉动GDP的行业只贡献约2%的长期雇员招聘。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>Hyundai Motor's 2026 hiring guide demands proof of prior work experience but resets seniority to year one, producing 'second-hand newcomers'.</li>
+                            
+                            <li>Bank of Korea: annual transition probability from secondary to primary labor market for youth fell from ~3.5% (2014-2019) to 1.6% (2023-2024).</li>
+                            
+                            <li>Youth employment fell for 49 consecutive months; labor participation rate dropped from 46.9% to 45.4% as young people exit the workforce.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> It shows that 'get any job first, then upgrade' is breaking down as a career strategy—relevant to anyone modeling labor-market mobility, hiring pipelines, or the mismatch between high-value industries and job creation.<br>🇨🇳 “先就业再择业”这条老路正在失效——对研究劳动力流动、招聘漏斗，以及高价值产业与就业创造错配的人来说，这是一个值得警惕的信号。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="Industry Trends & Analysis">
+                        <h3><a href="https://www.huxiu.com/article/4915130.html" target="_blank" rel="noopener">住宅老龄化高峰将至，它是灰犀牛还是新机遇？</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">中国人口正在加速老龄化，对此，全社会已有清晰和统一的认识。与此同时，中国住宅老龄化的高峰也即将到来。这对我们又意味着什么？一份报告和一个案例住宅变老，意味着隐患增多，需要及时维保。保养得好，就能“延年益寿”，老而不衰。但天下没有白吃的午餐，维保是需要成本的。今年2月，克而瑞物管发布了2025年中国住宅物业满意...... 本文来自微信公众号： 秦朔朋友圈 ，作者：秦朔，原文标题：《住宅老龄化高峰将至，它是灰犀牛还是新机遇？|| 大视野》 中国人口正在加速老龄化，对此，全社会已有清晰和统一的认识。 与此同时，中国住宅老龄化的高峰也即将到来。这对我们又意味着什么？ 一份报告和一个案例 住宅变老，意</p>
+                        <p class="zh-summary">中国人口正在加速老龄化，对此，全社会已有清晰和统一的认识。与此同时，中国住宅老龄化的高峰也即将到来。这对我们又意味着什么？一份报告和一个案例住宅变老，意味着隐患增多，需要及时维保。保养得好，就能“延年益寿”，老而不衰。但天下没有白吃的午餐，维保是需要成本的。今年2月，克而瑞物管发布了2025年中国住宅物业满意...... 本文来自微信公众号： 秦朔朋友圈 ，作者：秦朔，原文标题：《住宅老龄化高峰将至，它是灰犀牛还是新机遇？|| 大视野》 中国人口正在加速老龄化，对此，全社会已有清晰和统一的认识。 与此同时，中国住宅老龄化的高峰也即将到来。这对我们又意味着什么？ 一份报告和一个案例 住宅变老，意</p>
+                        
+                        
+                    </article>
+                    
+                </section>
+                
+                <section class="topic-section" data-topic="AI Ethics & Policy" id="topic-7">
+                    <h2 class="topic-header">AI Ethics & Policy <span class="topic-count">(5)</span></h2>
+                    
+                    <article class="article-card" data-topic="AI Ethics & Policy">
+                        <h3><a href="https://openai.com/global-affairs/introducing-openai-for-government" target="_blank" rel="noopener">Introducing OpenAI for Government</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">OpenAI Blog</span>
+                            <span class="critic-badges">
+                                
+                                
+                                <span class="critic-badge bias" title="Bias level: moderate — Uncritical product launch coverage that closely mirrors OpenAI's own press release framing ('most advanced AI tools', 'best-in-class technology', 'in service of the public good') without any independent scrutiny.; Promotional language ('best-in-class', 'most advanced') presented as fact rather than as the company's claim.; No counterpoints: no mention of concerns about AI in government (data privacy, procurement, vendor lock-in, accountability, competing vendors), nor any acknowledgment of limitations.; Vendor lock-in bias: the item promotes a single company's ecosystem for government adoption with no reference to alternatives or competitive landscape.">🟡 Bias</span>
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">OpenAI announced the launch of OpenAI for Government, a new initiative aimed at bringing its most advanced AI tools to public servants across the United States. The program is positioned as support for the U.S. government's efforts to adopt best-in-class technology and deploy AI in service of the public good.</p>
+                        <p class="zh-summary">OpenAI 宣布推出「OpenAI for Government」计划，要把自家最先进的 AI 工具带给美国各级公务员。官方表示，此举是为了配合美国政府在公共领域引入顶尖技术、用 AI 服务公共利益。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>OpenAI launches a dedicated initiative targeting U.S. government agencies and public servants.</li>
+                            
+                            <li>The program focuses on deploying OpenAI's most advanced AI tools for public-good use cases.</li>
+                            
+                            <li>OpenAI frames the effort as supporting the U.S. government's adoption of best-in-class technology.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> This signals a formal push into the government AI market, which could shape procurement standards, compliance requirements, and how AI vendors build trust and security features for public-sector customers.<br>🇨🇳 这意味着 OpenAI 正式进军政府 AI 市场，未来政府采购标准、合规要求以及厂商如何打造面向公共部门的安全与信任能力，都可能因此被重新定义。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Ethics & Policy">
+                        <h3><a href="https://www.huxiu.com/article/4915136.html" target="_blank" rel="noopener">现在很多省属重点大学的文科生，交的是本科学费，上的却是专科的课。</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">12月12日，山东理工大学挂了一块牌子：跨境电商教育发展指导中心。挂牌本身不值钱。值钱的是它教什么。今年5月，这所学校经济学院的「海星计划」跨境电商实训营开班，30个学员。企业方来讲的是：东南亚市场机遇、主流平台怎么选、店铺全流程运营、店铺的收益模式。10月首期结业，汇报题目叫「店铺运营数据与项目实践成效」。...... 本文来自微信公众号： 星泉老师教育思考 ，作者：星泉 12月12日，山东理工大学挂了一块牌子：跨境电商教育发展指导中心。 挂牌本身不值钱。值钱的是它教什么。 今年5月，这所学校经济学院的「海星计划」跨境电商实训营开班，30个学员。企业方来讲的是：东南亚市场机遇、主流平台怎么选</p>
+                        <p class="zh-summary">12月12日，山东理工大学挂了一块牌子：跨境电商教育发展指导中心。挂牌本身不值钱。值钱的是它教什么。今年5月，这所学校经济学院的「海星计划」跨境电商实训营开班，30个学员。企业方来讲的是：东南亚市场机遇、主流平台怎么选、店铺全流程运营、店铺的收益模式。10月首期结业，汇报题目叫「店铺运营数据与项目实践成效」。...... 本文来自微信公众号： 星泉老师教育思考 ，作者：星泉 12月12日，山东理工大学挂了一块牌子：跨境电商教育发展指导中心。 挂牌本身不值钱。值钱的是它教什么。 今年5月，这所学校经济学院的「海星计划」跨境电商实训营开班，30个学员。企业方来讲的是：东南亚市场机遇、主流平台怎么选</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Ethics & Policy">
+                        <h3><a href="https://www.huxiu.com/article/4915143.html" target="_blank" rel="noopener">消费税大变局</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">China's Ministry of Finance, General Administration of Customs, and State Taxation Administration announced that starting next year, consumption tax on cars, motorcycles, yachts, and precious jewelry will shift from the production stage to the retail stage. The reform covers 5 of the 15 consumption tax categories—nearly one-third of the total—and is seen as a step toward eventually allocating part of consumption tax revenue to local governments, a goal first proposed in 2019 and included in the 14th Five-Year Plan. Analysts expect the shift to ease inventory pressure on automakers, improve dealer pricing flexibility, and support local fiscal revenue amid declining land-sale income.</p>
+                        <p class="zh-summary">财政部、海关总署、税务总局宣布，自明年起将小汽车、摩托车、游艇、贵重首饰及珠宝玉石四类商品的消费税征收环节从生产端后移至零售端。此次调整覆盖消费税15大类中的5类，接近三分之一，被视为落实2019年国务院提出的“后移消费税征收环节并稳步下划地方”长期路线的关键一步。分析认为，征税后移短期有助于车企去库存、增强经销商定价灵活性，长期则为后土地财政时代的地方财政寻找新税源。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>Consumption tax on cars, motorcycles, yachts, and precious jewelry will move from production to retail collection starting next year.</li>
+                            
+                            <li>The reform covers 5 of 15 consumption tax categories, roughly one-third of the total, including the high-value automobile sector.</li>
+                            
+                            <li>No tax rates were changed, but the shift is viewed as groundwork for long-term consumption tax reform and eventual local revenue allocation.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> For developers and AI practitioners, the reform signals a broader shift toward consumption-driven fiscal policy and retail-stage tax collection, which could accelerate digitization of dealer and retail channels and create demand for tax-compliance and pricing-analytics systems.<br>🇨🇳 对开发者和AI从业者而言，此次税改意味着税收征管向零售端和消费驱动转型，将推动经销商与零售渠道的数字化升级，并带来税务合规与定价分析系统的需求。</div>
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Ethics & Policy">
+                        <h3><a href="https://www.huxiu.com/article/4915131.html" target="_blank" rel="noopener">成瘾也是一种公共卫生危机</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">虎嗅 (AI原生100等)</span>
+                            <span class="critic-badges">
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">当地时间2026年12月17日，欧盟委员会宣布对字节跳动旗下TikTok处以19.1亿欧元（约合137亿元人民币）罚款。这是《数字服务法》（DSA）实施以来的最高金额罚单。《数字服务法》（DSA）是欧盟于2022年通过、2024年2月全面生效的数字监管法规。欧盟认定TikTok的无限滚动、自动播放及个性化推荐...... 本文来自微信公众号： 秦朔朋友圈 ，作者：悟00000空 当地时间2026年12月17日，欧盟委员会宣布对字节跳动旗下TikTok处以19.1亿欧元（约合137亿元人民币）罚款。这是《数字服务法》（DSA）实施以来的最高金额罚单。 《数字服务法》（DSA）是欧盟于2022年通</p>
+                        <p class="zh-summary">当地时间2026年12月17日，欧盟委员会宣布对字节跳动旗下TikTok处以19.1亿欧元（约合137亿元人民币）罚款。这是《数字服务法》（DSA）实施以来的最高金额罚单。《数字服务法》（DSA）是欧盟于2022年通过、2024年2月全面生效的数字监管法规。欧盟认定TikTok的无限滚动、自动播放及个性化推荐...... 本文来自微信公众号： 秦朔朋友圈 ，作者：悟00000空 当地时间2026年12月17日，欧盟委员会宣布对字节跳动旗下TikTok处以19.1亿欧元（约合137亿元人民币）罚款。这是《数字服务法》（DSA）实施以来的最高金额罚单。 《数字服务法》（DSA）是欧盟于2022年通</p>
+                        
+                        
+                    </article>
+                    
+                    <article class="article-card" data-topic="AI Ethics & Policy">
+                        <h3><a href="https://www.tmtpost.com/8246775.html" target="_blank" rel="noopener">升级！北京日报智源GEO首批加入百度百科可信知识共建联盟</a></h3>
+                        <div class="article-meta">
+                            <span class="source-tag">钛媒体</span>
+                            <span class="critic-badges">
+                                
+                                <span class="critic-badge factual" title="The summary states the prior trusted-knowledge ecosystem agreement was in 'September 2026', but the source says the cooperation began in September of the current year (今年9月22日, i.e., September 2025), with no year 2026 attached to that agreement. The only 2026 date in the source refers to Xixinglong Street's reopening as '前门·长巷里' in September 2026.">🔴 Factual</span>
+                                
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <p class="en-summary">On December 17, Beijing Daily's Zhiyuan GEO joined Baidu Baike's 'Zhiyuan · Trusted Knowledge Co-construction Alliance' as one of the platform's first batch of authoritative knowledge source partners, upgrading a September 2026 trusted-knowledge ecosystem agreement into joint entry co-creation. The first jointly verified entry is 'Xixinglong Street' (西兴隆街), a Beijing old-city renewal case, which now carries a Beijing Daily co-authority badge on Baidu Baike and will be the target of GEO visibility optimization so that authoritative local content is accurately surfaced in AI Q&A and content-generation scenarios.</p>
+                        <p class="zh-summary">12月17日，北京日报智源GEO正式成为百度百科“知源·可信知识共建联盟”首批权威知识信源合作机构，把9月达成的可信知识生态合作从框架共识推进到具体词条的联合共建。首个联合验证词条选定了北京老城更新样本“西兴隆街”，在百度百科上线北京日报联合权威标识，后续还将围绕该词条做GEO可见度优化，让权威的城市文化内容在AI问答和内容生成中被更准确地抓取和呈现。</p>
+                        
+                        <ul class="key-points">
+                            
+                            <li>Beijing Daily Zhiyuan GEO became one of Baidu Baike's first authoritative knowledge source partners in the 'Zhiyuan · Trusted Knowledge Co-construction Alliance' on December 17.</li>
+                            
+                            <li>The partnership upgrades the September 22, 2026 trusted-knowledge ecosystem agreement from framework consensus to jointly verified entries with authority badges.</li>
+                            
+                            <li>'Xixinglong Street' is the first jointly verified entry, also published as a topic on Jingbao Baike, linking the media outlet's own knowledge site with Baidu Baike.</li>
+                            
+                        </ul>
+                        
+                        
+                        <div class="impact">💡 <strong>Why it matters:</strong> It signals that authoritative media and geographic data providers are now actively optimizing content for AI retrieval and generation, making GEO a formal channel for shaping what large models cite about local places.<br>🇨🇳 这说明权威媒体和地理信息机构已开始主动为AI检索与生成做内容优化，GEO正成为影响大模型如何引用本地信息的一条正式渠道。</div>
+                        
+                    </article>
+                    
+                </section>
+                
+            </main>
+
+            <footer>
+                <div class="container">
+                    <p>Generated daily at 08:00 Beijing time · Powered by <a href="https://deepseek.com" target="_blank">DeepSeek</a></p>
+                    <p>Content automatically curated from RSS feeds, Reddit, GitHub Trending, and web search</p>
+                    <p style="margin-top: 8px; font-size: 0.8rem;">⚠ AI-generated content may contain errors. Verify important claims against original sources.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- TOC mobile toggle -->
+    <button class="toc-toggle" id="toc-toggle" onclick="toggleToc()" title="Table of Contents">☰</button>
+
+    <script>
+        /* ── Theme ── */
+        function toggleTheme() {
+            const html = document.documentElement, btn = document.getElementById('theme-btn');
+            const next = html.dataset.theme === 'light' ? 'dark' : 'light';
+            html.dataset.theme = next;
+            btn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+            localStorage.setItem('theme', next);
+        }
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) { document.documentElement.dataset.theme = saved; document.getElementById('theme-btn').textContent = saved === 'dark' ? '☀️ Light' : '🌙 Dark'; }
+        })();
+
+        /* ── Search & Filter ── */
+        let activeTopic = 'all';
+        function setTopicFilter(topic, el) {
+            activeTopic = topic;
+            document.querySelectorAll('#filter-bar .filter-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            filterArticles();
+        }
+        function filterArticles() {
+            const query = document.getElementById('search').value.toLowerCase();
+            document.querySelectorAll('.topic-section').forEach(section => {
+                const t = section.dataset.topic;
+                let visible = (activeTopic === 'all' || activeTopic === t);
+                let hasVisible = false;
+                section.querySelectorAll('.article-card').forEach(card => {
+                    const show = visible && card.textContent.toLowerCase().includes(query);
+                    card.style.display = show ? '' : 'none';
+                    if (show) hasVisible = true;
+                });
+                section.style.display = hasVisible ? '' : 'none';
+            });
+        }
+
+        /* ── TOC Scroll Spy ── */
+        const tocLinks = document.querySelectorAll('.toc-sidebar a[data-toc]');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tocLinks.forEach(l => l.classList.remove('active'));
+                    const id = entry.target.getAttribute('id');
+                    const link = document.querySelector(`.toc-sidebar a[data-toc="${id}"]`);
+                    if (link) link.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-80px 0px -70% 0px' });
+
+        // Observe header and all topic sections
+        const topEl = document.getElementById('top');
+        if (topEl) observer.observe(topEl);
+        document.querySelectorAll('.topic-section[id]').forEach(s => observer.observe(s));
+
+        // Smooth scroll on TOC click
+        tocLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-toc');
+                const el = document.getElementById(targetId);
+                if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                // Close mobile TOC
+                if (window.innerWidth <= 900) closeToc();
+            });
+        });
+
+        /* ── Mobile TOC ── */
+        function toggleToc() {
+            document.getElementById('toc-sidebar').classList.toggle('open');
+            document.getElementById('toc-overlay').classList.toggle('show');
+        }
+        function closeToc() {
+            document.getElementById('toc-sidebar').classList.remove('open');
+            document.getElementById('toc-overlay').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
